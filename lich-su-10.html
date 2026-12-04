@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đấu trường Lịch sử 10</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:wght@700&display=swap">
+<style>
+:root{--bg:#eceeea;--surface:#fff;--ink:#17262b;--mute:#5c6b6f;--line:#cfd6d2;--bronze:#9a6b1c;--red:#b3342a;--jade:#2f7d69;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1d;--surface:#17262b;--ink:#eaf0ee;--mute:#9db0b3;--line:#2b3f45;--bronze:#d9a441;--red:#e2685d;--jade:#5fc2a8}}
+:root[data-theme="dark"]{--bg:#0f1a1d;--surface:#17262b;--ink:#eaf0ee;--mute:#9db0b3;--line:#2b3f45;--bronze:#d9a441;--red:#e2685d;--jade:#5fc2a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{font-family:"Noto Serif",Georgia,serif;line-height:1.25;margin:0}
+h1{font-size:2rem}
+.mute{color:var(--mute)}
+.drum{width:120px;height:120px;display:block;margin:8px 0 16px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+.topics{display:grid;gap:10px;margin:20px 0}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;width:100%}
+.topic:hover{border-color:var(--bronze)}
+.topic b{display:block;font-weight:600}
+.topic small{color:var(--mute)}
+.badge{font-weight:800;color:var(--bronze);white-space:nowrap}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-weight:600}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--bronze);transition:width .3s}
+.qwrap{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.ring{flex:none;width:64px;height:64px;position:relative}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--bronze);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800}
+.q{font-size:1.2rem;font-family:"Noto Serif",Georgia,serif;font-weight:700;line-height:1.4}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;width:100%}
+.opt:hover:not(:disabled){border-color:var(--bronze)}
+.opt.ok{border-color:var(--jade);background:color-mix(in srgb,var(--jade) 16%,var(--surface))}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--surface))}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-left:4px solid var(--bronze);background:var(--surface);border-radius:0 12px 12px 0}
+.fb p{margin:4px 0 0}
+.btn{background:var(--bronze);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:600;margin-top:16px}
+:root:not([data-theme="light"]) .btn{color:#17262b}
+.btn.alt{background:transparent;border:1.5px solid var(--line);color:var(--ink);margin-left:8px}
+.score{font:800 3.2rem/1 "Be Vietnam Pro";color:var(--bronze);margin:10px 0 4px}
+.rev{margin-top:20px;display:grid;gap:10px}
+.rev div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.95rem}
+.rev b{color:var(--red)}
+.hidden{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <svg class="drum" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="var(--bronze)" stroke-width="3"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="44" stroke-dasharray="3 6"/><circle cx="60" cy="60" r="32"/><circle cx="60" cy="60" r="20" stroke-dasharray="2 5"/></g><path fill="var(--bronze)" d="M60 40l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/></svg>
+  <h1>Đấu trường Lịch sử 10</h1>
+  <p class="mute">Trả lời mỗi câu trong 20 giây. Đúng càng nhanh, điểm càng cao; trả lời đúng liên tiếp được thưởng thêm.</p>
+  <div class="topics" id="topics"></div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="bar"><span id="num"></span><span>Điểm: <b id="pts">0</b> · Chuỗi: <b id="streak">0</b></span></div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="qwrap">
+    <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="fg" cx="32" cy="32" r="27"/></svg><span id="sec">20</span></div>
+    <div class="q" id="q"></div>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div class="fb hidden" id="fb"></div>
+  <button class="btn hidden" id="next">Câu tiếp theo</button>
+</section>
+
+<section id="end" class="hidden">
+  <h2>Kết quả</h2>
+  <div class="score" id="final"></div>
+  <p id="msg"></p>
+  <div class="rev" id="rev"></div>
+  <button class="btn" id="again">Chơi lại</button><button class="btn alt" id="home2">Chọn chủ đề khác</button>
+</section>
+</main>
+
+<script>
+var T=["Sử học và nhận thức lịch sử","Văn minh cổ đại thế giới","Việt Nam và Đông Nam Á","Cách mạng công nghiệp"];
+var Q=[
+[0,"Đối tượng nghiên cứu của lịch sử là gì?",["Chỉ các sự kiện chiến tranh","Toàn bộ hoạt động của con người và xã hội loài người trong quá khứ","Các hiện tượng tự nhiên","Chỉ các triều đại vua chúa"],1,"Lịch sử nghiên cứu toàn bộ hoạt động của con người và xã hội loài người trong quá khứ."],
+[0,"Trống đồng Đông Sơn thuộc loại tư liệu lịch sử nào?",["Tư liệu truyền miệng","Tư liệu chữ viết","Tư liệu hiện vật","Tư liệu gốc về tranh ảnh"],2,"Trống đồng là di vật do con người tạo ra, nên thuộc tư liệu hiện vật."],
+[0,"Bia ký, thư tịch cổ thuộc loại tư liệu nào?",["Tư liệu chữ viết","Tư liệu hiện vật","Tư liệu truyền miệng","Tư liệu hình ảnh"],0,"Những tư liệu ghi lại bằng chữ viết như bia ký, thư tịch cổ gọi là tư liệu chữ viết."],
+[0,"Chức năng nào sau đây là chức năng xã hội của sử học?",["Khôi phục bức tranh quá khứ","Giáo dục và dự báo","Sưu tầm hiện vật","Dịch văn bản cổ"],1,"Sử học có chức năng khoa học (tái hiện, giải thích quá khứ) và chức năng xã hội (giáo dục, dự báo)."],
+[0,"Sử học giúp con người rút ra điều gì từ quá khứ?",["Bài học kinh nghiệm cho hiện tại và tương lai","Cách dự đoán chính xác mọi sự kiện","Cách xóa bỏ quá khứ","Chỉ để thuộc năm tháng"],0,"Hiểu quá khứ giúp rút ra bài học để hành động tốt hơn ở hiện tại và tương lai."],
+[1,"Văn minh Ai Cập cổ đại hình thành ở lưu vực sông nào?",["Sông Hằng","Sông Nin","Sông Hoàng Hà","Sông Tigris"],1,"Ai Cập được mệnh danh là “tặng phẩm của sông Nin”."],
+[1,"Bộ luật thành văn nổi tiếng của văn minh Lưỡng Hà là gì?",["Luật Hammurabi","Luật La Mã","Luật Hồng Đức","Luật Manu"],0,"Bộ luật Hammurabi do vua Hammurabi ban hành, thuộc vương quốc Babylon."],
+[1,"Phật giáo ra đời ở Ấn Độ cổ đại, người sáng lập là ai?",["Khổng Tử","Thích Ca Mâu Ni","Pythagoras","Ashoka"],1,"Phật giáo do Thích Ca Mâu Ni (Siddhartha Gautama) sáng lập vào khoảng thế kỷ VI TCN."],
+[1,"Phát minh nào KHÔNG thuộc bốn phát minh lớn của Trung Quốc cổ - trung đại?",["Giấy","La bàn","Thuốc súng","Máy hơi nước"],3,"Bốn phát minh là giấy, kĩ thuật in, la bàn và thuốc súng."],
+[1,"Thể chế dân chủ chủ nô điển hình của Hy Lạp cổ đại ra đời ở thành bang nào?",["Spar-ta","Aten","Cô-rin-tô","Tơ-roa"],1,"Aten (Athens) là nơi hình thành nền dân chủ chủ nô điển hình."],
+[1,"Chữ viết nào của La Mã cổ đại là cơ sở của nhiều hệ chữ viết châu Âu hiện nay?",["Chữ tượng hình","Chữ hình nêm","Chữ La-tinh","Chữ Phạn"],2,"Hệ chữ cái La-tinh được nhiều dân tộc châu Âu kế thừa."],
+[2,"Nhà nước Văn Lang là của người Việt cổ, vua đứng đầu gọi là gì?",["Hùng Vương","An Dương Vương","Lạc tướng","Bố chính"],0,"Đứng đầu nhà nước Văn Lang là Hùng Vương, đóng đô ở Phong Châu."],
+[2,"Hiện vật tiêu biểu nhất của văn hóa Đông Sơn là gì?",["Tượng Phật bằng đá","Kim tự tháp","Trống đồng","Kinh thành Huế"],2,"Trống đồng Đông Sơn là biểu tượng của nền văn minh Văn Lang - Âu Lạc."],
+[2,"Di chỉ Óc Eo, gắn với vương quốc Phù Nam, thuộc tỉnh nào hiện nay?",["Quảng Nam","Thanh Hóa","Ninh Thuận","An Giang"],3,"Di chỉ Óc Eo - Ba Thê ở vùng Thoại Sơn, tỉnh An Giang, là trung tâm của văn hóa Óc Eo."],
+[2,"Thánh địa Mỹ Sơn là di sản của nền văn minh nào?",["Chăm-pa","Đại Việt","Phù Nam","Khơ-me"],0,"Mỹ Sơn là quần thể đền tháp của vương quốc Chăm-pa, được UNESCO công nhận năm 1999."],
+[2,"Trường đại học đầu tiên của Việt Nam, lập năm 1076 thời Lý, là gì?",["Quốc Tử Giám","Quốc học viện Huế","Hàn Lâm Viện","Trường Bưởi"],0,"Quốc Tử Giám được xây dựng bên cạnh Văn Miếu (1070)."],
+[2,"Đền Angkor Wat là thành tựu tiêu biểu của vương quốc nào ở Đông Nam Á?",["Cam-pu-chia","Ma-lai-xi-a","Mi-an-ma","Phi-líp-pin"],0,"Angkor Wat là công trình kiến trúc của người Khơ-me, nay ở Cam-pu-chia."],
+[2,"Đội Hoàng Sa, đội làm nhiệm vụ khai thác và xác lập chủ quyền ở biển Đông, được thành lập thời nào?",["Thời chúa Nguyễn","Thời Lý","Thời Hồ","Thời Tây Sơn"],0,"Đội Hoàng Sa được thành lập dưới thời chúa Nguyễn (thế kỷ XVII)."],
+[2,"Văn minh Đại Việt hình thành và phát triển chủ yếu trên cơ sở nào?",["Văn minh Ai Cập","Kế thừa văn minh Văn Lang - Âu Lạc và tiếp thu có chọn lọc","Hoàn toàn mô phỏng Trung Hoa","Văn minh La Mã"],1,"Đại Việt kế thừa truyền thống bản địa, đồng thời tiếp thu có chọn lọc ảnh hưởng bên ngoài."],
+[3,"Cách mạng công nghiệp lần thứ nhất bắt đầu ở nước nào?",["Pháp","Anh","Mỹ","Đức"],1,"Cuộc cách mạng công nghiệp đầu tiên khởi đầu ở Anh vào nửa sau thế kỷ XVIII."],
+[3,"Phát minh tiêu biểu của cách mạng công nghiệp lần thứ nhất là gì?",["Máy hơi nước","Máy tính điện tử","Điện thoại thông minh","Robot"],0,"Máy hơi nước của James Watt là biểu tượng của cuộc cách mạng này."],
+[3,"Cách mạng công nghiệp lần thứ hai gắn với nguồn năng lượng nào?",["Sức nước","Điện năng","Năng lượng hạt nhân","Sức gió"],1,"Lần thứ hai mở ra thời đại điện năng, động cơ đốt trong, sản xuất dây chuyền."],
+[3,"Cách mạng công nghiệp lần thứ ba diễn ra từ khoảng thời gian nào?",["Đầu thế kỷ XVIII","Cuối thế kỷ XIX","Những năm 60 của thế kỷ XX","Đầu thế kỷ XXI"],2,"Lần thứ ba bắt đầu từ khoảng thập niên 60 thế kỷ XX, gắn với công nghệ thông tin và tự động hóa."],
+[3,"Cách mạng công nghiệp lần thứ tư có đặc trưng nổi bật nào?",["Máy hơi nước","Trí tuệ nhân tạo, Internet vạn vật","Động cơ đốt trong","Máy dệt"],1,"Lần thứ tư dựa trên trí tuệ nhân tạo, Internet vạn vật, dữ liệu lớn và robot."]
+];
+var $=function(i){return document.getElementById(i)};
+var C=2*Math.PI*27,TL=20,list,idx,score,streak,left,tm,wrong,mode,locked;
+$('fg').style.strokeDasharray=C;
+(function(){var h='';for(var t=-1;t<4;t++){var n=Q.filter(function(q){return t<0||q[0]==t}).length;h+='<button class="topic" data-t="'+t+'"><span><b>'+(t<0?"Tổng hợp":T[t])+'</b><small>'+(t<0?"10 câu ngẫu nhiên từ mọi chủ đề":n+" câu hỏi")+'</small></span><span class="badge">Chơi</span></button>'}$('topics').innerHTML=h;
+$('topics').onclick=function(e){var b=e.target.closest('.topic');if(b)start(+b.dataset.t)}})();
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function show(id){['home','game','end'].forEach(function(s){$(s).classList.toggle('hidden',s!=id)})}
+function start(t){mode=t;var p=Q.filter(function(q){return t<0||q[0]==t});list=shuffle(p).slice(0,10);idx=0;score=0;streak=0;wrong=[];show('game');ask()}
+function ask(){var q=list[idx];locked=false;$('num').textContent='Câu '+(idx+1)+'/'+list.length;$('pts').textContent=score;$('streak').textContent=streak;$('prog').style.width=(idx/list.length*100)+'%';
+$('q').textContent=q[1];$('fb').classList.add('hidden');$('next').classList.add('hidden');
+var o=shuffle(q[2].map(function(t,i){return[t,i]}));$('opts').innerHTML='';
+o.forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent=p[0];b.onclick=function(){pick(p[1],b)};b.dataset.i=p[1];$('opts').appendChild(b)});
+left=TL;tick();clearInterval(tm);tm=setInterval(function(){left--;tick();if(left<=0){clearInterval(tm);pick(-1)}},1000)}
+function tick(){$('sec').textContent=Math.max(left,0);$('fg').style.strokeDashoffset=C*(1-left/TL);$('fg').style.stroke=left<=5?'var(--red)':'var(--bronze)'}
+function pick(i,btn){if(locked)return;locked=true;clearInterval(tm);var q=list[idx],ok=i==q[3],bs=$('opts').children;
+for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(+bs[k].dataset.i==q[3])bs[k].classList.add('ok')}
+var fb;
+if(ok){streak++;var g=100+left*5+(streak>1?(streak-1)*20:0);score+=g;fb='<b>Chính xác! +'+g+' điểm</b>'}
+else{if(btn)btn.classList.add('bad');streak=0;wrong.push(q);fb='<b>'+(i<0?'Hết giờ.':'Chưa đúng.')+'</b>'}
+$('pts').textContent=score;$('streak').textContent=streak;
+$('fb').innerHTML=fb+'<p>'+q[4]+'</p>';$('fb').classList.remove('hidden');
+$('next').textContent=idx+1<list.length?'Câu tiếp theo':'Xem kết quả';$('next').classList.remove('hidden');$('next').focus()}
+$('next').onclick=function(){idx++;if(idx<list.length)ask();else finish()};
+function finish(){show('end');var c=list.length-wrong.length;$('final').textContent=score+' điểm';
+$('msg').textContent='Bạn đúng '+c+'/'+list.length+' câu. '+(c==list.length?'Xuất sắc, trọn điểm!':c>=list.length*0.7?'Rất tốt, bạn nắm vững kiến thức.':'Hãy xem lại các câu sai bên dưới rồi chơi lại nhé.');
+$('rev').innerHTML=wrong.map(function(q){return'<div><b>'+q[1]+'</b><br>Đáp án: '+q[2][q[3]]+'</div>'}).join('')}
+$('again').onclick=function(){start(mode)};
+$('home2').onclick=function(){show('home')};
+</script>
+</body>
+</html>
